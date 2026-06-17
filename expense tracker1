@@ -1,0 +1,49 @@
+
+def expense_tracker():
+    expenses = []      # List to store expenses
+    total = 0          # Accumulator variable
+
+    print("================================")
+    print("       EXPENSE TRACKER")
+    print("================================")
+
+    while True:
+        try:
+            expense = float(input("\nEnter expense amount (0 to finish): ₹"))
+
+            if expense == 0:
+                break
+
+            if expense < 0:
+                print("Expense cannot be negative!")
+                continue
+
+            expenses.append(expense)  # Add expense to list
+            total += expense          # Accumulator
+
+            print("Expense added successfully!")
+
+        except ValueError:
+            print("Invalid input! Please enter a numeric value.")
+
+    print("\n================================")
+    print("        EXPENSE SUMMARY")
+    print("================================")
+
+    if len(expenses) == 0:
+        print("No expenses entered.")
+    else:
+        for index, amount in enumerate(expenses, start=1):
+            print(f"Expense {index}: ₹{amount}")
+
+        print("--------------------------------")
+        print(f"Total Expenses Entered : {len(expenses)}")
+        print(f"Total Amount Spent     : ₹{total}")
+
+        average = total / len(expenses)
+        print(f"Average Expense        : ₹{average:.2f}")
+
+    print("\nThank You for using Expense Tracker!")
+
+# Function Call
+expense_tracker()
